@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> MaxDetailCar - Perfekcja w Każdym Detalu</title>
+    <link rel="icon" type="image/x-icon" href="logo/favicon.ico">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #E6E6FA 0%, #7077d1 100%);
+          
+            color: #2a2a2a;
+        }
+
+        /* Nawigacja */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: #000;
+            padding: 20px 50px;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+        }
+
+        .logo {
+            font-size: 30px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            background: linear-gradient(135deg, #E6E6FA, #7084db,#E6E6FA,#7084db,#E6E6FA);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            
+             background-size: 300% 100%;
+             background-position: 0% 50%;
+
+            background-clip: text;
+            animation: animate 8s linear infinite,
+            slideFromLeft 1s ease-out forwards;
+            will-change: background-position;
+            }
+
+            @keyframes animate {
+                from {
+                    background-position: 0% 50% ;
+                }
+                to {
+                    background-position: 100% 50%;
+                }
+            }
+
+        .menu-btn {
+            background: linear-gradient(135deg, #E6E6FA, #7084db);
+            color: #000;
+            border: none;
+            padding: 12px 30px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            letter-spacing: 1px;
+        }
+
+        .menu-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(230, 230, 250, 0.4);
+        }
+
+        /* Menu rozwijane */
+        .menu-dropdown {
+            position: fixed;
+            top: 70px;
+            right: 50px;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 10px;
+            padding: 20px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-20px);
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 40px rgba(230, 230, 250, 0.2);
+        }
+
+        .menu-dropdown.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .menu-dropdown a {
+            display: block;
+            color: #E6E6FA;
+            text-decoration: none;
+            padding: 15px 30px;
+            margin: 5px 0;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+
+        .menu-dropdown a:hover {
+            background: linear-gradient(135deg, #E6E6FA, #7084db);
+            color: #000;
+            transform: translateX(10px);
+            box-shadow: 0 0 20px rgba(230, 230, 250, 0.5);
+        }
+
+        /* Sekcja główna */
+        .hero {
+            min-height: 100vh;
+            padding: 120px 50px 50px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #E6E6FA 0%, #6B6B6B 50%, #4A4A4A 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 50%, rgba(230, 230, 250, 0.3), transparent 50%),
+                        radial-gradient(circle at 70% 80%, rgba(147, 112, 219, 0.2), transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero-title {
+            font-size: 72px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, #E6E6FA, #fff, #7084db);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 3px;
+            animation: slideDown 2s ease-out forwards;
+            z-index: 1;
+        }
+         @keyframes slideDown {
+            0% {
+                transform: translateY(-100vh);
+                opacity: 0;
+            }
+            60% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* Responsywność */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 1.5rem;
+            }
+        }
+
+        .hero-subtitle {
+            font-size: 24px;
+            color: #E6E6FA;
+            text-align: center;
+            margin-bottom: 50px;
+            letter-spacing: 2px;
+            animation: slideDown 1.5s ease-out forwards;
+            z-index: 1;
+           
+        }
+
+        @keyframes slideDown {
+            0% {
+                transform: translateY(-100vh);
+                opacity: 0;
+            }
+            60% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* Responsywność */
+        @media (max-width: 768px) {
+            .hero-subtitle {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-subtitle {
+                font-size: 1.5rem;
+            }
+        }
+        
+
+        /* Galeria na stronie głównej */
+        .home-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+            width: 100%;
+            max-width: 1400px;
+            padding: 0 20px;
+            animation: fadeInUp 1.4s ease;
+            z-index: 1;
+        }
+
+        .car-card {
+            position: relative;
+            height: 350px;
+            border-radius: 15px;
+            overflow: hidden;
+            cursor: pointer;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            transition: all 0.5s ease;
+            animation: slideFromBottom 1.5s ease-out forwards;
+        }
+        @keyframes slideFromBottom {
+            0% {
+                transform: translateY(100vh);
+                opacity: 0;
+            }
+            60% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* Responsywność */
+        @media (max-width: 768px) {
+            .car-card {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .car-card {
+                font-size: 1.5rem;
+            }
+        }
+
+        .car-card:hover {
+            transform: scale(1.05) translateY(-10px);
+            box-shadow: 0 20px 60px rgba(230, 230, 250, 0.4);
+            
+        }
+
+        .car-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(230, 230, 250, 0.1), rgba(74, 74, 74, 0.3));
+            z-index: 1;
+            transition: all 0.5s ease;
+        }
+
+        .car-card:hover::before {
+            background: linear-gradient(135deg, rgba(230, 230, 250, 0.2), rgba(147, 112, 219, 0.3));
+        }
+
+        .car-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.5s ease;
+        }
+
+        .car-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .car-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 30px;
+            background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+            z-index: 2;
+            transform: translateY(100%);
+            transition: all 0.5s ease;
+        }
+
+        .car-card:hover .car-overlay {
+            transform: translateY(0);
+        }
+
+        .car-overlay h3 {
+            color: #E6E6FA;
+            font-size: 24px;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .car-overlay p {
+            color: #7084db;
+            font-size: 14px;
+            letter-spacing: 1px;
+        }
+
+        /* Sekcja pełnej galerii */
+        .gallery-section {
+            min-height: 100vh;
+            padding: 120px 50px 50px;
+            background: linear-gradient(135deg, #4A4A4A 0%, #E6E6FA 100%);
+            display: none;
+        }
+
+        .gallery-section.active {
+            display: block;
+            animation: fadeIn 0.6s ease;
+        }
+
+        .gallery-title {
+            font-size: 48px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 60px;
+            background: linear-gradient(135deg, #E6E6FA, #7084db);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 2px;
+            animation: slideDown 1.5s ease-out forwards;
+        }
+        @keyframes slideDown {
+            0% {
+                transform: translateY(-100vh);
+                opacity: 0;
+            }
+            60% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* Responsywność */
+        @media (max-width: 768px) {
+            .gallery-title {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .gallery-title{
+                font-size: 1.5rem;
+            }
+        }
+        
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Sekcja kontakt */
+        .contact-section {
+            min-height: 100vh;
+            padding: 120px 50px 50px;
+            background: linear-gradient(135deg, #E6E6FA 0%, #6B6B6B 100%);
+            display: none;
+        }
+
+        .contact-section.active {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.6s ease;
+        }
+
+        .contact-content {
+            max-width: 600px;
+            text-align: center;
+        }
+
+        .contact-title {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, #fff, #7084db);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 2px;
+        }
+
+        .contact-info {
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 15px;
+            margin-top: 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .contact-item {
+            margin: 20px 0;
+            color: #E6E6FA;
+            font-size: 18px;
+            letter-spacing: 1px;
+        }
+
+        .contact-item strong {
+            color: #7084db;
+        }
+
+        /* Sekcja umów wizytę */
+        .appointment-section {
+            min-height: 100vh;
+            padding: 120px 50px 50px;
+            background: linear-gradient(135deg, #6B6B6B 0%, #E6E6FA 100%);
+            display: none;
+        }
+
+        .appointment-section.active {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.6s ease;
+        }
+
+        .appointment-form {
+            max-width: 800px;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .appointment-title {
+            font-size: 48px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 40px;
+            background: linear-gradient(135deg, #E6E6FA, #7084db);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 2px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #E6E6FA;
+            margin-bottom: 10px;
+            font-size: 16px;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        .category-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #E6E6FA;
+            font-size: 18px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            padding: 15px 20px;
+            background: rgba(230, 230, 250, 0.1);
+            border: 2px solid rgba(230, 230, 250, 0.3);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .category-header:hover {
+            background: rgba(230, 230, 250, 0.15);
+            border-color: rgba(147, 112, 219, 0.5);
+            transform: translateX(5px);
+        }
+
+        .arrow {
+            transition: transform 0.3s ease;
+            font-size: 14px;
+            color: #9370DB;
+        }
+
+        .arrow.rotated {
+            transform: rotate(-180deg);
+        }
+
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+            margin-top: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            color: #E6E6FA;
+            cursor: pointer;
+            padding: 12px 15px;
+            background: rgba(230, 230, 250, 0.05);
+            border: 2px solid rgba(230, 230, 250, 0.2);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+
+        .checkbox-label:hover {
+            background: rgba(230, 230, 250, 0.1);
+            border-color: rgba(147, 112, 219, 0.5);
+            transform: translateX(5px);
+        }
+
+        .checkbox-label input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            margin-right: 10px;
+            cursor: pointer;
+            accent-color: #7084db;
+        }
+
+        .checkbox-label input[type="checkbox"]:checked + span {
+            color: #7084db;
+            font-weight: 600;
+        }
+
+        .selected-services {
+            margin-top: 30px;
+            padding: 25px;
+            background: rgba(147, 112, 219, 0.1);
+            border: 2px solid rgba(147, 112, 219, 0.3);
+            border-radius: 10px;
+        }
+
+        .selected-services h3 {
+            color: #7084db;
+            font-size: 20px;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        .services-list {
+            color: #E6E6FA;
+        }
+
+        .service-category {
+            margin-bottom: 15px;
+        }
+
+        .service-category-title {
+            color: #7084db;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+
+        .service-item {
+            padding: 8px 15px;
+            background: rgba(230, 230, 250, 0.05);
+            border-left: 3px solid #7084db;
+            margin: 5px 0;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .no-services {
+            color: rgba(230, 230, 250, 0.5);
+            font-style: italic;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            background: rgba(230, 230, 250, 0.1);
+            border: 2px solid rgba(230, 230, 250, 0.3);
+            border-radius: 8px;
+            color: #E6E6FA;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #7084db;
+            box-shadow: 0 0 20px rgba(147, 112, 219, 0.3);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #E6E6FA 0%, #7084db 50%, #aab3f5 100%);
+            color: #000;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 1px;
+            background-size: 400% 400%;
+            animation: gradientMove 8s ease infinite;
+            will-change: background-position, transform;
+        }
+
+        @keyframes gradientMove {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+             background-position: 0% 50%;
+            }
+        }
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(230, 230, 250, 0.4);
+        }
+
+        /* Animacje */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsywność */
+        @media (max-width: 768px) {
+            nav {
+                padding: 15px 20px;
+            }
+
+            .logo {
+                font-size: 20px;
+            }
+
+            .menu-dropdown {
+                right: 20px;
+            }
+
+            .hero-title {
+                font-size: 42px;
+            }
+
+            .hero-subtitle {
+                font-size: 18px;
+            }
+
+            .home-gallery {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-title,
+            .contact-title,
+            .appointment-title {
+                font-size: 36px;
+            }
+
+            .hero,
+            .gallery-section,
+            .contact-section,
+            .appointment-section {
+                padding: 100px 20px 30px;
+            }
+
+            .checkbox-group {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Nawigacja -->
+    <nav>
+        <div class="logo"><img src="logo/logo.png" alt="logo" style="float: left; width: 50px; height: 50px;">MaxDetailCar</div>
+       
+        <button class="menu-btn" onclick="toggleMenu()">MENU</button>
+        <div class="menu-dropdown" id="menuDropdown">
+            <a href="#" onclick="showSection('home')">Home</a>
+            <a href="#" onclick="showSection('contact')">Kontakt</a>
+            <a href="#" onclick="showSection('gallery')">Galeria</a>
+            <a href="#" onclick="showSection('appointment')">Umów wizytę</a>
+        </div>
+    </nav>
+
+    <!-- Sekcja główna -->
+    <section class="hero" id="homeSection">
+        <h1 class="hero-title">PERFEKCJA W KAŻDYM DETALU</h1>
+        <p class="hero-subtitle">Profesjonalny detailing premium</p>
+        
+        
+        <div class="home-gallery">
+            <div class="car-card">
+                <img src="home/Exterior.jpg" alt="Luksusowy samochód po detailingu">
+                <div class="car-overlay">
+                    <h3>Premium Exterior</h3>
+                    <p>Kompleksowa pielęgnacja lakieru</p>
+                </div>
+            </div>
+            <div class="car-card">
+                <img src="home/Interior.jpg" alt="Wnętrze samochodu">
+                <div class="car-overlay">
+                    <h3>Interior Detailing</h3>
+                    <p>Perfekcyjne wnętrze</p>
+                </div>
+            </div>
+            <div class="car-card">
+                <img src="home/ceramic.jpg" alt="Sportowy samochód">
+                <div class="car-overlay">
+                    <h3>Ceramic Coating</h3>
+                    <p>Ochrona ceramiczna</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sekcja galerii -->
+    <section class="gallery-section" id="gallerySection">
+        <h2 class="gallery-title">NASZA GALERIA</h2>
+        <div class="gallery-grid">
+            <div class="car-card">
+                <img src="galeria/MercedesAMG.jpg" alt="Detailing 1">
+                <div class="car-overlay">
+                    <h3>Mercedes AMG</h3>
+                    <p>Pełny detailing zewnętrzny</p>
+                </div>
+            </div>
+            <div class="car-card">
+                <img src="galeria/BmwMSeries.jpg" alt="Detailing 2">
+                <div class="car-overlay">
+                    <h3>BMW M Series</h3>
+                    <p>Korekta lakieru + coating</p>
+                </div>
+            </div>
+            <div class="car-card">
+                <img src="galeria/AudiRs7.jpg" alt="Detailing 3">
+                <div class="car-overlay">
+                    <h3>Audi RS</h3>
+                    <p>Premium interior detailing</p>
+                </div>
+            </div>
+            <div class="car-card">
+                <img src="galeria/Porshe911.jpg" alt="Detailing 4">
+                <div class="car-overlay">
+                    <h3>Porsche 911</h3>
+                    <p>Kompleksowa renowacja</p>
+                </div>
+            </div>
+            <div class="car-card">
+                <img src="galeria/rangerover.jpg" alt="Detailing 5">
+                <div class="car-overlay">
+                    <h3>Range Rover</h3>
+                    <p>Full service detailing</p>
+                </div>
+            </div>
+            <div class="car-card">
+                <img src="galeria/TeslaModelS.jpg" alt="Detailing 6">
+                <div class="car-overlay">
+                    <h3>Tesla Model S</h3>
+                    <p>Ochrona PPF + coating</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sekcja kontakt -->
+    <section class="contact-section" id="contactSection">
+        <div class="contact-content">
+            <h2 class="contact-title">SKONTAKTUJ SIĘ Z NAMI</h2>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <strong>Telefon:</strong> +48 123 456 789
+                </div>
+                <div class="contact-item">
+                    <strong>Email:</strong> MaxDetailCar@cos.pl
+                </div>
+                <div class="contact-item">
+                    <strong>Adres:</strong> ul. Car 15, Poznań
+                </div>
+                <div class="contact-item">
+                    <strong>Godziny otwarcia:</strong> Pn-Pt 8:00-18:00, Sb 9:00-15:00
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sekcja umów wizytę -->
+    <section class="appointment-section" id="appointmentSection">
+        <div class="appointment-form">
+            <h2 class="appointment-title">UMÓW WIZYTĘ</h2>
+            <form onsubmit="handleSubmit(event)">
+                <div class="form-group">
+                    <label>Imię i nazwisko</label>
+                    <input type="text" required>
+                </div>
+                <div class="form-group">
+                    <label>Telefon</label>
+                    <input type="tel" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" required>
+                </div>
+                <div class="form-group">
+                    <label>Preferowana data</label>
+                    <input type="date" required>
+                </div>
+
+                <div class="form-group">
+                    <div class="category-header" onclick="toggleCategory('external')">
+                        <span>Usługi zewnętrzne</span>
+                        <span class="arrow" id="arrow-external">▼</span>
+                    </div>
+                    <div class="checkbox-group" id="category-external" style="display: none;">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="external" value="Mycie" onchange="updateSummary()">
+                            <span>Mycie</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="external" value="Dekontaminacja" onchange="updateSummary()">
+                            <span>Dekontaminacja</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="external" value="Korekta lakieru" onchange="updateSummary()">
+                            <span>Korekta lakieru</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="external" value="Zabezpieczenie lakieru" onchange="updateSummary()">
+                            <span>Zabezpieczenie lakieru</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="external" value="Czyszczenie felg" onchange="updateSummary()">
+                            <span>Czyszczenie felg</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="category-header" onclick="toggleCategory('internal')">
+                        <span>Usługi wewnętrzne</span>
+                        <span class="arrow" id="arrow-internal">▼</span>
+                    </div>
+                    <div class="checkbox-group" id="category-internal" style="display: none;">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="internal" value="Odkurzanie" onchange="updateSummary()">
+                            <span>Odkurzanie</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="internal" value="Pranie tapicerki" onchange="updateSummary()">
+                            <span>Pranie tapicerki</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="internal" value="Czyszczenie plastików" onchange="updateSummary()">
+                            <span>Czyszczenie plastików</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="internal" value="Konserwacja skóry" onchange="updateSummary()">
+                            <span>Konserwacja skóry</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="internal" value="Ozonowanie" onchange="updateSummary()">
+                            <span>Ozonowanie</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="internal" value="Renowacja elementów" onchange="updateSummary()">
+                            <span>Renowacja elementów</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="category-header" onclick="toggleCategory('specialist')">
+                        <span>Usługi specjalistyczne</span>
+                        <span class="arrow" id="arrow-specialist">▼</span>
+                    </div>
+                    <div class="checkbox-group" id="category-specialist" style="display: none;">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="specialist" value="Powłoki ceramiczne" onchange="updateSummary()">
+                            <span>Powłoki ceramiczne</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="specialist" value="Folia PPF" onchange="updateSummary()">
+                            <span>Folia PPF</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="specialist" value="Regeneracja reflektorów" onchange="updateSummary()">
+                            <span>Regeneracja reflektorów</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="selected-services" id="selectedServices">
+                    <h3>Wybrane usługi:</h3>
+                    <div class="services-list" id="servicesList">
+                        <p class="no-services">Nie wybrano żadnych usług</p>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Dodatkowe informacje</label>
+                    <textarea rows="3" placeholder="Dodatkowe uwagi lub pytania..."></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">WYŚLIJ ZAPYTANIE</button>
+            </form>
+        </div>
+    </section>
+
+    <script>
+        let menuOpen = false;
+
+        function toggleMenu() {
+            menuOpen = !menuOpen;
+            const dropdown = document.getElementById('menuDropdown');
+            if (menuOpen) {
+                dropdown.classList.add('active');
+            } else {
+                dropdown.classList.remove('active');
+            }
+        }
+
+        function toggleCategory(category) {
+            const categoryDiv = document.getElementById('category-' + category);
+            const arrow = document.getElementById('arrow-' + category);
+            
+            if (categoryDiv.style.display === 'none' || categoryDiv.style.display === '') {
+                categoryDiv.style.display = 'grid';
+                arrow.classList.add('rotated');
+            } else {
+                categoryDiv.style.display = 'none';
+                arrow.classList.remove('rotated');
+            }
+        }
+
+        function updateSummary() {
+            const external = Array.from(document.querySelectorAll('input[name="external"]:checked'))
+                .map(cb => cb.value);
+            const internal = Array.from(document.querySelectorAll('input[name="internal"]:checked'))
+                .map(cb => cb.value);
+            const specialist = Array.from(document.querySelectorAll('input[name="specialist"]:checked'))
+                .map(cb => cb.value);
+            
+            const servicesList = document.getElementById('servicesList');
+            
+            if (external.length === 0 && internal.length === 0 && specialist.length === 0) {
+                servicesList.innerHTML = '<p class="no-services">Nie wybrano żadnych usług</p>';
+                return;
+            }
+            
+            let html = '';
+            
+            if (external.length > 0) {
+                html += '<div class="service-category">';
+                html += '<div class="service-category-title">Usługi zewnętrzne:</div>';
+                external.forEach(service => {
+                    html += `<div class="service-item">• ${service}</div>`;
+                });
+                html += '</div>';
+            }
+            
+            if (internal.length > 0) {
+                html += '<div class="service-category">';
+                html += '<div class="service-category-title">Usługi wewnętrzne:</div>';
+                internal.forEach(service => {
+                    html += `<div class="service-item">• ${service}</div>`;
+                });
+                html += '</div>';
+            }
+            
+            if (specialist.length > 0) {
+                html += '<div class="service-category">';
+                html += '<div class="service-category-title">Usługi specjalistyczne:</div>';
+                specialist.forEach(service => {
+                    html += `<div class="service-item">• ${service}</div>`;
+                });
+                html += '</div>';
+            }
+            
+            servicesList.innerHTML = html;
+        }
+
+        function showSection(section) {
+            menuOpen = false;
+            document.getElementById('menuDropdown').classList.remove('active');
+
+            const sections = ['homeSection', 'gallerySection', 'contactSection', 'appointmentSection'];
+            sections.forEach(s => {
+                document.getElementById(s).classList.remove('active');
+            });
+
+            const sectionMap = {
+                'home': 'homeSection',
+                'gallery': 'gallerySection',
+                'contact': 'contactSection',
+                'appointment': 'appointmentSection'
+            };
+
+            if (section === 'home') {
+                document.getElementById('homeSection').style.display = 'flex';
+            } else {
+                document.getElementById('homeSection').style.display = 'none';
+                document.getElementById(sectionMap[section]).classList.add('active');
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function handleSubmit(e) {
+            e.preventDefault();
+            
+            const external = Array.from(document.querySelectorAll('input[name="external"]:checked'))
+                .map(cb => cb.value);
+            const internal = Array.from(document.querySelectorAll('input[name="internal"]:checked'))
+                .map(cb => cb.value);
+            const specialist = Array.from(document.querySelectorAll('input[name="specialist"]:checked'))
+                .map(cb => cb.value);
+            
+            if (external.length === 0 && internal.length === 0 && specialist.length === 0) {
+                alert('Proszę wybrać przynajmniej jedną usługę.');
+                return;
+            }
+            
+            alert('Dziękujemy za zapytanie! Skontaktujemy się z Tobą wkrótce.');
+            e.target.reset();
+            updateSummary();
+        }
+
+        // Zamknij menu po kliknięciu poza nim
+        document.addEventListener('click', function(e) {
+            const menu = document.getElementById('menuDropdown');
+            const menuBtn = document.querySelector('.menu-btn');
+            if (menuOpen && !menu.contains(e.target) && !menuBtn.contains(e.target)) {
+                toggleMenu();
+            }
+        });
+    </script>
+</body>
+</html>
